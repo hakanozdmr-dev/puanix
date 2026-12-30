@@ -1,0 +1,8 @@
+# Klasör içindeki ilgisiz alt proje
+english-reader/
+
+# Sistem ve editör dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

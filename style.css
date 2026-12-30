@@ -1,0 +1,339 @@
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden; /* Sağa kaymayı net olarak yasaklar */
+    background-color: #14181C; /* Koyu Puanix teması */
+    color: #F4F4F8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    width: 90%; 
+    max-width: 1250px;
+    margin: 40px auto; /* 'auto' komutu sağdan ve soldan eşit boşluk bırakıp ortalar */
+}
+
+
+/* HEADER VE FOOTER*/
+header {
+    background-color: #1A1A1D;
+    padding: 20px 5%; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #F5C518;
+}
+
+header h1 {
+    color: #F5C518;
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+    color: #A0A0A0;
+}
+
+footer { 
+    background-color: #111; 
+    border-top: 2px solid #F5C518; 
+    padding: 40px 0 20px 0; 
+    margin-top: 50px; 
+    color: #A0A0A0; 
+    width: 100%;
+}
+.footer-icerik { display: flex; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 20px; flex-wrap: wrap; gap: 30px;}
+.footer-kolon h3 { color: #F5C518; margin-top: 0; }
+.footer-kolon a { color: #A0A0A0; text-decoration: none; display: block; margin-bottom: 8px; transition: color 0.2s; }
+.footer-kolon a:hover { color: #F4F4F8; }
+.footer-alt { text-align: center; margin-top: 30px; border-top: 1px solid #222; padding-top: 20px; font-size: 13px; }
+
+
+/* ANA SAYFA DÜZENİ (SOL VE SAĞ KOLON)*/
+.sayfa-duzeni {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.sol-kolon {
+    flex: 3;
+    min-width: 0; 
+}
+
+.sag-kolon {
+    flex: 1;
+    min-width: 300px;
+    position: sticky;
+    top: 20px;
+}
+
+
+
+
+/* KAYAN HERO BANNER (yapay zeka desteği aldım)*/
+.hero-slider-kapsayici {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    background-color: #111;
+    border: 3px solid #F5C518;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 0 30px rgba(245, 197, 24, 0.2);
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 50px;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    background: linear-gradient(135deg, #1A1A1D 0%, #2a2a2a 100%);
+    z-index: 1;
+}
+
+.hero-slide.aktif { opacity: 1; z-index: 10; }
+.hero-icerik { flex: 1; padding-right: 30px; }
+.hero-icerik h2 { font-size: 46px; margin: 0 0 10px 0; color: #F5C518; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+.hero-icerik p { color: #ccc; font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+.hero-afis { height: 100%; max-height: 270px; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.8); border: 2px solid #F5C518; }
+.hero-buton { display: inline-block; background-color: #F5C518; color: #14181C; font-weight: bold; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-size: 16px; transition: all 0.3s; }
+.hero-buton:hover { background-color: #D4AA10; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(245, 197, 24, 0.4); }
+
+
+/*FİLM KARTLARI VE LİSTELER*/
+.film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.film-kart {
+    background-color: #222222;
+    border-radius: 12px;
+    padding: 15px;
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.film-kart:hover { transform: scale(1.03); }
+
+.afis-kapsayici {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.film-afis {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+.puan-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #F5C518;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    border: 1px solid #F5C518;
+}
+
+.film-kart h3 { font-size: 18px; margin: 0 0 5px 0; color: #F4F4F8; }
+.film-kategori { font-size: 13px; color: #A0A0A0; margin-bottom: 15px; flex-grow: 1; }
+
+.btn-sari {
+    background-color: #F5C518;
+    color: #14181C !important;
+    border: none;
+    padding: 12px 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+.btn-sari:hover { background-color: #D4AA10; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(245, 197, 24, 0.3); }
+
+.btn-devami { display: block; width: 100%; text-align: center; background-color: transparent; color: #F5C518; border: 2px dashed #F5C518; padding: 20px; font-size: 18px; font-weight: bold; border-radius: 8px; text-decoration: none; transition: all 0.3s; margin-top: 20px; }
+.btn-devami:hover { background-color: #F5C518; color: #14181C; border-style: solid; }
+
+
+/*YATAY KAYDIRILABİLİR SLIDERLAR*/
+.slider-bolumu { margin-bottom: 40px; }
+.slider-bolumu h2 { color: #F4F4F8; border-left: 4px solid #F5C518; padding-left: 10px; margin-bottom: 20px; }
+.slider-kapsayici { display: flex; overflow-x: auto; gap: 20px; padding-bottom: 15px; scroll-behavior: smooth; }
+.slider-kapsayici::-webkit-scrollbar { height: 8px; }
+.slider-kapsayici::-webkit-scrollbar-thumb { background-color: #F5C518; border-radius: 4px; }
+.slider-kapsayici::-webkit-scrollbar-track { background-color: #1A1A1D; }
+.slider-kart { min-width: 200px; max-width: 200px; flex: 0 0 auto; background-color: #1A1A1D; border-radius: 8px; padding: 15px; transition: transform 0.3s; }
+.slider-kart:hover { transform: scale(1.05); }
+.slider-kart img { width: 100%; height: 280px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
+.slider-kart h3 { font-size: 16px; margin: 0 0 5px 0; color: #F5C518; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+
+/*LİDERLİK TABLOSU VE FİLTRELEME ARAÇLARI*/
+.liderlik-baslik { font-size: 22px; margin-top: 0; margin-bottom: 25px; color: #F4F4F8; }
+.lider-satiri { display: flex; align-items: center; margin-bottom: 20px; background-color: #1A1A1D; padding: 15px; border-radius: 8px; transition: transform 0.2s;}
+.lider-satiri:hover { transform: translateX(5px); border-left: 3px solid #F5C518; }
+.lider-sira { background-color: #F5C518; color: #14181C; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 15px; font-size: 14px;}
+.lider-avatar { width: 40px; height: 40px; background-color: #333; border-radius: 50%; margin-right: 15px; display: flex; align-items: center; justify-content: center; font-size: 20px;}
+.lider-bilgi { flex: 1; }
+.lider-isim { font-weight: bold; font-size: 15px; color: #F4F4F8; display: block; margin-bottom: 3px;}
+.lider-rutbe { font-size: 12px; color: #A0A0A0; }
+.lider-puan { color: #F5C518; font-size: 13px; font-weight: bold; }
+
+.filtre-alani { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 15px;}
+.filtre-formu { display: flex; gap: 10px; }
+.filtre-select { background-color: #1A1A1D; color: #F4F4F8; border: 1px solid #444; padding: 10px 15px; border-radius: 6px; outline: none; font-family: inherit;}
+
+/* Etiketler (Tags) */
+.etiket-kapsayici { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.kategori-etiket { background-color: #222; color: #A0A0A0; padding: 4px 8px; border-radius: 4px; font-size: 11px; text-decoration: none; border: 1px solid #333; transition: all 0.2s; }
+.kategori-etiket:hover { background-color: #F5C518; color: #14181C; border-color: #F5C518; }
+
+
+@media (max-width: 768px) {
+    
+    /* Üst Menü (Header) Düzenlemesi: Yan yana durmak yerine alt alta dizilir */
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 5%;
+        text-align: center;
+    }
+    header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .kullanici-menusu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 5px;
+    }
+
+    /* Ana Sayfa Düzeni (Sağ ve Sol Kolon): Mobilde yan yana durmasın, alt alta gelsin! */
+    .sayfa-duzeni {
+        flex-direction: column; /* Yan yana duran kolonları alt alta dizer */
+        gap: 20px;
+    }
+    .sol-kolon, .sag-kolon {
+        width: 100%; /* Her iki kolon da mobilde tam ekran genişliğinde olur */
+        max-width: 100%;
+        flex: none;
+    }
+    /* Sağ kolon mobilde sabit durmasın (sticky iptal) */
+    .sag-kolon {
+        position: static;
+        margin-top: 20px; /* Üstteki sol kolondan (filmlerden) biraz ayrılsın */
+    }
+
+    /* Kayan Hero Banner: Afiş ve yazı ekrana sığsın diye alt alta gelir */
+    .hero-slider-kapsayici {
+        height: auto; 
+        min-height: 450px;
+        padding: 10px;
+    }
+    .hero-slide {
+        flex-direction: column-reverse; /* Mobilde afiş üstte, yazı altta daha şık durur */
+        padding: 20px;
+        text-align: center;
+        justify-content: center;
+    }
+    .hero-icerik {
+        padding-right: 0;
+        margin-top: 20px;
+    }
+    .hero-icerik h2 {
+        font-size: 28px; /* Yazı boyutu mobilde küçültüldü */
+    }
+    .hero-afis {
+        max-height: 180px;
+        width: auto;
+    }
+
+    /* Arama Çubuğu: Mobilde buton yan tarafa sığmayacağı için alta geçer */
+    .arama-formu-sayfa {
+        flex-direction: column;
+    }
+    .arama-input {
+        border-radius: 8px;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+    .arama-btn {
+        border-radius: 8px;
+        width: 100%;
+    }
+
+    /* Film Kartları: Ekrana 2 tane sığabilmesi için boyutları esnetildi */
+    .film-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 15px;
+    }
+    .film-kart {
+        padding: 10px;
+    }
+    .film-kart h3 {
+        font-size: 15px;
+    }
+    .film-afis {
+        height: 220px;
+    }
+
+    /* Film Detay ve Profil Sayfası: Yorum kartları ve afişler merkeze hizalanır */
+    .detay-kapsayici, .profil-yorum-kart {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .detay-afis img, .profil-yorum-kart img {
+        width: 100%;
+        max-width: 200px;
+        margin-bottom: 15px;
+    }
+    .yorum-ust {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    /* Footer Düzenlemesi */
+    .footer-icerik {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+}
