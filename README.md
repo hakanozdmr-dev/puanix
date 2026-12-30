@@ -25,6 +25,36 @@
 - **Frontend:** HTML5, CSS3 (`style.css`)
 - **Yerel Sunucu:** XAMPP
 
+## 📸 Ekran Görüntüleri
+
+### 👤 Kullanıcı Arayüzü
+
+#### Ana Sayfa (Günün Filmi, En Yüksek Puanlılar, Liderlik Tablosu ve Popüler Yorumlar)
+![Ana Sayfa Üst](screenshots/kullanici/01-ana-sayfa-ust.jpg)
+![Ana Sayfa Alt](screenshots/kullanici/02-ana-sayfa-alt.jpg)
+
+#### Tüm Filmler ve Arama / Tür Filtreleme
+![Tüm Filmler ve Filtreleme](screenshots/kullanici/03-tum-filmler-filtreleme.jpg)
+
+#### Film Detay, Puanlama ve Spoiler Korumalı Yorumlar
+![Film Detay ve Puanlama](screenshots/kullanici/04-film-detay-puanlama.png)
+![İzleyici Yorumları ve Spoiler Gizleme](screenshots/kullanici/05-film-yorumlar-spoiler.png)
+
+#### Kullanıcı Profili, Yorum Geçmişi ve Beğeniler
+![Profil ve Yorum Geçmişi](screenshots/kullanici/06-profil-yorum-gecmisi.png)
+
+#### Hakkımızda, Rütbe Sistemi ve İletişim Formu
+![Hakkımızda ve Rütbe Sistemi](screenshots/kullanici/07-hakkimizda-rutbe-sistemi.jpg)
+![Hakkımızda ve İletişim Formu](screenshots/kullanici/08-hakkimizda-iletisim-formu.jpg)
+
+### 🛡️ Admin Paneli
+
+#### Yönetim Merkezi ve Yeni Film Ekleme
+![Yönetim Merkezi ve Film Ekleme](screenshots/admin/01-yonetim-merkezi-film-ekle.png)
+
+#### Sistemdeki Filmler, Son Yorumlar ve İletişim Gelen Kutusu
+![Film, Yorum ve İletişim Yönetimi](screenshots/admin/02-film-yorum-iletisim-yonetimi.png)
+
 ## 🚀 Kurulum (XAMPP ile Yerel Çalıştırma)
 
 1. Bu depoyu klonlayın veya ZIP olarak indirip `C:\xampp\htdocs\puanix` klasörüne yerleştirin:
